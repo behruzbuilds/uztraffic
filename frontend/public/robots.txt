@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /gps
-Disallow: /dashboard
 
 Sitemap: https://oqim.numbo.uz/sitemap.xml
 
