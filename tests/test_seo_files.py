@@ -23,6 +23,7 @@ def test_sitemap_xml_is_served_with_real_routes_only() -> None:
     assert response.status_code == 200
     assert "xml" in response.headers["content-type"]
     assert "<loc>https://oqim.numbo.uz/</loc>" in response.text
-    assert "<loc>https://oqim.numbo.uz/intersections</loc>" in response.text
-    for dead_route in ("/about", "/simulator", "/gps", "/dashboard"):
+    assert "<loc>https://oqim.numbo.uz/dashboard</loc>" in response.text
+    assert "<loc>https://oqim.numbo.uz/gps</loc>" in response.text
+    for dead_route in ("/about", "/intersections", "/simulator"):
         assert f"oqim.numbo.uz{dead_route}<" not in response.text
