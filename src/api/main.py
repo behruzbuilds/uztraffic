@@ -244,3 +244,23 @@ async def websocket_endpoint(websocket: WebSocket):
         pass
     finally:
         connections.discard(websocket)
+
+# SEO: robots.txt / sitemap.xml live in frontend/public (copied into dist by
+# the frontend build); serve whichever copy exists so the URLs also work
+# when the API runs without a frontend build.
+def _seo_file(name: str, media_type: str) -> FileResponse:
+    for base in (FRONT_DIST, PROJECT_ROOT / "frontend" / "public"):
+        path = base / name
+        if path.is_file():
+            return FileResponse(path, media_type=media_type)
+    raise HTTPException(404, f"{name} topilmadi")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def robots_txt() -> FileResponse:
+    return _seo_file("robots.txt", "text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def sitemap_xml() -> FileResponse:
+    return _seo_file("sitemap.xml", "application/xml")
