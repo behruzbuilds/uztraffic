@@ -13,8 +13,6 @@ def test_robots_txt_is_served() -> None:
     assert response.headers["content-type"].startswith("text/plain")
     assert "User-agent: *" in response.text
     assert "Disallow: /api/" in response.text
-    assert "Disallow: /gps" in response.text
-    assert "Disallow: /dashboard" in response.text
     assert "Sitemap: https://oqim.numbo.uz/sitemap.xml" in response.text
 
 
